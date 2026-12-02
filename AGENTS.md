@@ -1,0 +1,46 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+
+## What Lovable manages
+
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
+
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `add_connector` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep Fresh Teacher's Library and FreshFlix as separate top-level experiences sharing the TanStack root; their navigation, themes, metadata, and data providers intentionally differ.
+- Serve bundled catalogs and media from the repository; keep TMDB behind server functions and the validated public movie-data route for static hosting so `TMDB_API_KEY` remains server-only.
+- Partition search by local movie/series identity before grouping by VJ; this prevents local TV entries from leaking into movie or remote-trailer filters.
+- Namespace original-language local movie IDs separately from translations; identical title/year releases must retain distinct search and playback identities.
+- Keep playback recovery and unavailable states inside the fixed video frame; this prevents notices from shifting the detail page.
+- Enrich local movie catalogs offline using parsed public Mobifliks metadata followed by conservative TMDB matches; cache only public metadata, preserve release identities/streams, and report gaps rather than fabricate coverage.
+- Expand compact TMDB image paths at the catalog presentation boundary and read local movie details without upstream metadata requests; remote discovery/trailer titles retain their existing API path.
+- Bake movie artwork offline into public/local-media/movies and resolve it through a source-URL manifest at the presentation boundary; this preserves catalogs, playback identities and remote links for unavailable downloads.
+- Mount homepage shelves progressively and fetch extra shelves only at the scroll sentinel; this avoids downloading and rendering unseen catalog rows.
+- Share poster sizing and remote-search thresholds in a browser-safe policy module; this keeps data-saving limits consistent and testable without altering server catalogs.
+- Keep the series index grid paginated with full-catalog filtering; replacing each page bounds mounted images and hooks on low-memory phones.
+- Read homepage recommendations cache-only on movie and TV details; direct visits must not fetch homepage shelves just for recommendations.
+- Generate category slugs alongside the catalog summary; static category pages must stay synchronized with current catalog navigation.

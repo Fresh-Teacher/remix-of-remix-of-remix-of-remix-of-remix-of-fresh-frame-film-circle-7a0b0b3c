@@ -1,0 +1,114 @@
+[
+  {
+    "capability": "application code and routes",
+    "source": "GitHub repository src/ and TanStack Start configuration",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None. All source files were restored, the build passes, and library and FreshFlix routes were exercised in Chromium."
+  },
+  {
+    "capability": "bundled catalog records",
+    "source": "src/data and .site-import/catalog-source",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None. Resource and FreshFlix catalog tests pass; Primary Five math shows 30 documents and FreshFlix shows bundled translated titles."
+  },
+  {
+    "capability": "static media and uploaded file bytes",
+    "source": "public/ and src/assets asset pointers",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None. All 1,882 public files were restored and representative covers, artwork, icons, and audio-bearing entrance UI rendered."
+  },
+  {
+    "capability": "database schema",
+    "source": "repository inspection and call-site review",
+    "outcome": "not_present",
+    "status": "complete",
+    "next_action": "None. No database or ORM call sites were detected."
+  },
+  {
+    "capability": "external database records",
+    "source": "repository inspection",
+    "outcome": "not_present",
+    "status": "complete",
+    "next_action": "None. No external database provider or record store was detected."
+  },
+  {
+    "capability": "authentication identities",
+    "source": "repository inspection and call-site review",
+    "outcome": "not_present",
+    "status": "complete",
+    "next_action": "None. No authentication system or user accounts were detected."
+  },
+  {
+    "capability": "authorization",
+    "source": "repository inspection and call-site review",
+    "outcome": "not_present",
+    "status": "complete",
+    "next_action": "None. No roles, memberships, or private user records were detected."
+  },
+  {
+    "capability": "TMDB movie data",
+    "source": "src/routes/api/public/movie-data.ts and FreshFlix data modules",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "None. The existing TMDB_API_KEY is stored securely; the live popular-movie request returned 20 results and enriched FreshFlix details rendered."
+  },
+  {
+    "capability": "remote educational catalog and media CDNs",
+    "source": "src/lib/remote-catalog.ts, src/lib/resources.ts, and document viewers",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "None. The pinned GitHub Raw catalog returned 129,363 bytes; document pages and local/restored covers rendered without runtime errors."
+  },
+  {
+    "capability": "Google AdSense",
+    "source": "src/lib/adsense.ts and advertising components",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "None. Publisher configuration and host/page restrictions are preserved and all advertising tests pass; preview hosts intentionally do not load ads."
+  },
+  {
+    "capability": "public API endpoint",
+    "source": "GET /api/public/movie-data",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None. Origin checks and request allowlisting tests pass; the live endpoint returned HTTP 200 with public catalog data."
+  },
+  {
+    "capability": "payments and email",
+    "source": "repository inspection and call-site review",
+    "outcome": "not_present",
+    "status": "complete",
+    "next_action": "None. No payment or transactional email providers were detected."
+  },
+  {
+    "capability": "OAuth callbacks, webhooks, and schedules",
+    "source": "repository route and call-site review",
+    "outcome": "not_present",
+    "status": "complete",
+    "next_action": "None. No external callbacks, webhooks, cron targets, or schedules were detected."
+  },
+  {
+    "capability": "secrets",
+    "source": "TMDB_API_KEY in the public movie-data handler",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "None. The key is encrypted in Lovable Secrets and live provider verification passed."
+  },
+  {
+    "capability": "cutover",
+    "source": "repository routes and external integrations",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None. No authentication callback or webhook URL cutover is required."
+  },
+  {
+    "capability": "verification",
+    "source": "target preview, complete test suite, desktop/phone Chromium, and provider reads",
+    "outcome": "verify",
+    "status": "verified",
+    "next_action": "None. The latest build passes; all 76 test files and 434 active tests pass, with four intentionally skipped tests; browser checks reported zero runtime errors."
+  }
+]
